@@ -34,10 +34,10 @@ nnoremap <silent> <F2> :call LanguageClient_textDocument_rename()<CR>
 
 Note:
 
-1. The LanguageServer package must be installed in Julia (0.6 or greater), i.e.
+1. The `LanguageServer` package must be installed in Julia (0.6 or greater), i.e.
 
-    ```julia
-    julia> Pkg.add("LanguageServer")
+    ```
+    julia> Pkg.clone("https://github.com/JuliaEditorSupport/LanguageServer.jl")
     ```
 
 2. If Julia (0.6 or greater) is not present in the `PATH` environment, either
