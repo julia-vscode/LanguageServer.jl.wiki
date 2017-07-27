@@ -2,17 +2,17 @@ LanguageServer.jl is currently tracking version 3.0 of the protocol.
 
 ### Server Capabilities
 
-* Hover provider
-* Completion provider
-* Signature help provider
-* Definition provider
-* References provider
+* Hover provider (`textDocument/hover`)
+* Completion provider (`textDocument/completion`)
+* Signature help provider (`textDocument/signatureHelp`)
+* Definition provider (`textDocument/definition`)
+* References provider (`textDocument/references`)
 * ~~Document highlight provider~~
-* Document symbol provider
-* Workspace symbol provider
-* Code action provider (this expects a client side registered function `language-julia.applytextedit` that can apply a vector of `WorkspaceEdit`s to the client side documents).
+* Document symbol provider (`textDocument/documentSymbol`)
+* Workspace symbol provider (`workspace/symbol`)
+* Code action provider (`textDocument/codeAction`) (this expects a client side registered function `language-julia.applytextedit` that can apply a vector of `WorkspaceEdit`s to the client side documents).
 * ~~CodeLens~~
-* Document formatting provider
+* Document formatting provider (`textDocument/formatting`)
 * ~~Document range formatting provider~~
 * ~~Document on type formatting provider~~
 * ~~Rename provider~~
