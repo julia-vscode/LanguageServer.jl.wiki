@@ -15,7 +15,7 @@ LanguageServer.jl is currently tracking version 3.0 of the protocol.
 * Document formatting provider (`textDocument/formatting`)
 * ~~Document range formatting provider~~
 * ~~Document on type formatting provider~~
-* ~~Rename provider~~
+* Rename provider
 
 Along with these standardised features the server sends/receives requests for:
 * `{"jsonrpc":"2.0","id":24,"method":"julia/reload-modules","params":null}` : reloads imported modules.
