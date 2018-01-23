@@ -1,4 +1,4 @@
-[Vim](http://www.vim.org/) [Neovim](https://neovim.io/) are able to use the Julia LanguageServer via
+[Vim](http://www.vim.org/)/[Neovim](https://neovim.io/) are able to use the Julia LanguageServer via
 [LanguageClient-neovim](https://github.com/autozimu/LanguageClient-neovim/)
 with completion from
 [nvim-completion-manager](https://github.com/roxma/nvim-completion-manager/).
