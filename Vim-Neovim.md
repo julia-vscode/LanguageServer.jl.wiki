@@ -1,16 +1,16 @@
-[Neovim](https://neovim.io/) is able to use the Julia LanguageServer via
+[Vim](http://www.vim.org/) [Neovim](https://neovim.io/) are able to use the Julia LanguageServer via
 [LanguageClient-neovim](https://github.com/autozimu/LanguageClient-neovim/)
 with completion from
 [nvim-completion-manager](https://github.com/roxma/nvim-completion-manager/).
 
-The following is a basic minimal `init.vim` for Neovim using
+The following is a basic minimal config (`vimrc` for Vim; `init.vim` for Neovim) using
 [vim-plug](https://github.com/junegunn/vim-plug/):
 
 ```viml
 call g:plug#begin()
   Plug 'JuliaEditorSupport/julia-vim'
-  Plug 'autozimu/LanguageClient-neovim', { 'do': ':UpdateRemotePlugins' }
-  Plug 'roxma/nvim-completion-manager'
+  Plug 'autozimu/LanguageClient-neovim', {'branch': 'next', 'do': 'bash install.sh'}
+  Plug 'roxma/nvim-completion-manager'  " optional
 call g:plug#end()
 
 " julia
@@ -36,7 +36,7 @@ Note:
 
 1. The `LanguageServer` package must be installed in Julia (0.6 or greater), i.e.
 
-    ```
+    ```julia
     julia> Pkg.clone("https://github.com/JuliaEditorSupport/LanguageServer.jl")
     ```
 
@@ -50,4 +50,4 @@ Note:
     ```
 
 3. See [vim-plug](https://github.com/junegunn/vim-plug/) for more details on
-   installing/managing packages in Neovim
+   installing/managing packages in Vim/Neovim
