@@ -51,3 +51,6 @@ Note:
 
 3. See [vim-plug](https://github.com/junegunn/vim-plug/) for more details on
    installing/managing packages in Vim/Neovim
+
+# SpaceVim
+[SpaceVim have a layer](https://spacevim.org/layers/lang/julia/) to use LanguageServer.jl, the setup is automatic once you installed the Julia layer.
