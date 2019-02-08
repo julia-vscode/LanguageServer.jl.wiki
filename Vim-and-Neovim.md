@@ -14,17 +14,23 @@ call g:plug#begin()
 call g:plug#end()
 
 " julia
-let g:default_julia_version = '0.6'
+let g:default_julia_version = '1.0'
 
 " language server
 let g:LanguageClient_autoStart = 1
 let g:LanguageClient_serverCommands = {
 \   'julia': ['julia', '--startup-file=no', '--history-file=no', '-e', '
 \       using LanguageServer;
-\       server = LanguageServer.LanguageServerInstance(stdin, stdout, false);
+\       using Pkg;
+\       import StaticLint;
+\       import SymbolServer;
+\       env_path = dirname(Pkg.Types.Context().env.project_file);
+\       debug = false; 
+\       
+\       server = LanguageServer.LanguageServerInstance(stdin, stdout, debug, env_path, "", Dict());
 \       server.runlinter = true;
 \       run(server);
-\   '],
+\   ']
 \ }
 
 nnoremap <silent> K :call LanguageClient_textDocument_hover()<CR>
@@ -34,10 +40,13 @@ nnoremap <silent> <F2> :call LanguageClient_textDocument_rename()<CR>
 
 Note:
 
-1. The `LanguageServer` package must be installed in Julia (0.6 or greater), i.e.
+1. The `LanguageServer`, `SymbolServer` and `StaticLint` packages must be installed in Julia (1.x), i.e.
 
     ```julia
-    julia> Pkg.clone("https://github.com/JuliaEditorSupport/LanguageServer.jl")
+    julia> using Pkg
+    julia> Pkg.add("LanguageServer")
+    julia> Pkg.add("SymbolServer")
+    julia> Pkg.add("StaticLint")
     ```
 
 2. If Julia (0.6 or greater) is not present in the `PATH` environment, either
