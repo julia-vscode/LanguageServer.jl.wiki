@@ -2,7 +2,7 @@ It is possible to use the Julia LanguageServer in Emacs using the [`lsp-mode`](h
 
 ## Alternatives
 
-The following is my (@non-Jedi) config for using `LanguageServer.jl` with eglot. I haven't tested it much, and there may be weirdness/dragons here I'm not aware of, but you can base your own config on it if interested.
+The following is my (@non-Jedi) config for using `LanguageServer.jl` with eglot. I haven't tested it much, and there may be weirdness/dragons here I'm not aware of, but you can base your own config on it if interested. Let me know in [the discourse thread](https://discourse.julialang.org/t/using-languageserver-jl-with-eglot-in-emacs/23125) if you have trouble getting this working.
 
 ```elisp
 (require 'cl-generic)
