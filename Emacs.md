@@ -18,7 +18,17 @@ The following is my (@non-Jedi) config for using `LanguageServer.jl` with eglot.
   :group 'julia-config)
 
 (defun julia/get-depot-path ()
-  (or (getenv "JULIA_DEPOT_PATH") julia-default-depot))
+  (if-let (env-depot (getenv "JULIA_DEPOT_PATH"))
+      (expand-file-name env-depot)
+    (if (equal julia-default-depot "")
+        julia-default-depot
+      (expand-file-name julia-default-depot))))
+
+(defun julia/get-environment (dir)
+  (expand-file-name (if dir (or (locate-dominating-file dir "JuliaProject.toml")
+                                (locate-dominating-file dir "Project.toml")
+                                julia-default-environment)
+                      julia-default-environment)))
 
 ;; Make project.el aware of Julia projects
 (defun julia/project-try (dir)
@@ -26,27 +36,22 @@ The following is my (@non-Jedi) config for using `LanguageServer.jl` with eglot.
                  (locate-dominating-file dir "Project.toml"))))
     (and root (cons 'julia root))))
 (add-hook 'project-find-functions 'julia/project-try)
+
 (cl-defmethod project-roots ((project (head julia)))
   (list (cdr project)))
 
-(defun julia/get-environment (dir)
-  (if dir (or (locate-dominating-file dir "JuliaProject.toml")
-              (locate-dominating-file dir "Project.toml")
-              (expand-file-name julia-default-environment))
-    (expand-file-name julia-default-environment)))
+(defun julia/get-language-server-invocation (interactive)
+  `("julia"
+    ,(expand-file-name "~/.emacs.d/lisp/eglot-julia/eglot.jl")
+    ,(julia/get-environment (buffer-file-name))
+    ,(julia/get-depot-path)))
 
 ;; Setup eglot with julia
 (with-eval-after-load 'eglot
   (add-to-list 'eglot-server-programs
                ;; function instead of strings to find project dir at runtime
-			   '(julia-mode . (lambda (interactive)
-                                `("julia"
-                                  ,(expand-file-name
-                                    "~/.emacs.d/lisp/eglot-julia/eglot.jl")
-                                  ,(julia/get-environment (buffer-file-name))
-                                  ,(julia/get-depot-path))))))
-
-(add-hook 'julia-mode-hook 'eglot-ensure)
+			   '(julia-mode . julia/get-language-server-invocation))
+  (add-hook 'julia-mode-hook 'eglot-ensure))
 ```
 
 `~/.emacs.d/lisp/eglot-julia/eglot.jl` is just:
