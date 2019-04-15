@@ -68,7 +68,7 @@ server.runlinter = true
 run(server)
 ```
 
-with the following `Project.toml`:
+with the following `~/.emacs.d/lisp/eglot-julia/Project.toml`:
 
 ```toml
 [deps]
