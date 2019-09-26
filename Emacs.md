@@ -48,6 +48,7 @@ The following is my (@non-Jedi) config for using `LanguageServer.jl` with eglot.
 
 ;; Setup eglot with julia
 (with-eval-after-load 'eglot
+  (setq eglot-connect-timeout 100)
   (add-to-list 'eglot-server-programs
                ;; function instead of strings to find project dir at runtime
 			   '(julia-mode . julia/get-language-server-invocation))
