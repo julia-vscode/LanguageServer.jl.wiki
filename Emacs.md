@@ -61,11 +61,10 @@ The following is my (@non-Jedi) config for using `LanguageServer.jl` with eglot.
 import Pkg
 Pkg.activate(@__DIR__)
 
-using LanguageServer, Sockets, SymbolServer
+using LanguageServer
 
 server = LanguageServer.LanguageServerInstance(stdin, stdout, false,
                                                ARGS[1], ARGS[2], Dict())
-server.runlinter = true
 run(server)
 ```
 
@@ -74,6 +73,4 @@ with the following `~/.emacs.d/lisp/eglot-julia/Project.toml`:
 ```toml
 [deps]
 LanguageServer = "2b0e0bc5-e4fd-59b4-8912-456d1b03d8d7"
-Sockets = "6462fe0b-24de-5631-8697-dd941f90decc"
-SymbolServer = "cf896787-08d5-524d-9de7-132aaa0cb996"
 ```
