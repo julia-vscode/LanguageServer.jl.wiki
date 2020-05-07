@@ -10,6 +10,7 @@ LanguageServer.jl can be easily used with eglot by installing the [`eglot-jl`](h
 - signatures and help at point via `eldoc` and `eglot-help-at-point`
 - Variable/function renaming `eglot-rename`
 - Jump to function definition via `xref-find-definitions`
+- Jump to symbols via `imenu`
 
 Not currently working:
 - Smart refactoring like transforming single-line function into multi-line.
