@@ -63,3 +63,36 @@ Note:
 
 # SpaceVim
 [SpaceVim have a layer](https://spacevim.org/layers/lang/julia/) to use LanguageServer.jl, the setup is automatic once you installed the Julia layer.
+
+# Neovim Built In LSP
+
+Check out this thread on discourse: https://discourse.julialang.org/t/neovim-languageserver-jl/37286/7?u=kdheepak OR [this blog post](https://blog.kdheepak.com/neovim-languageserver-julia.html). This provides examples of using neovim's built in language server protocol and using deoplete with deoplete-lsp.
+
+You can also see examples of using neovim, nvim-lsp, completion-nvim and diagnostic-nvim here:
+
+https://github.com/kdheepak/dotfiles/blob/47a38e20ef4bef7a189927646eee3c91f911ffd7/vimrc
+
+```
+Plug 'nvim-lua/diagnostic-nvim'                                    | " better neovim built in lsp diagnostics
+Plug 'nvim-lua/completion-nvim'                                    | " better neovim built in lsp completion
+
+...
+
+
+autocmd BufEnter * lua require'completion'.on_attach()
+
+lua << EOF
+    local nvim_lsp = require'nvim_lsp'
+    local on_attach_vim = function()
+        require'diagnostic'.on_attach()
+    end
+    nvim_lsp.julials.setup({on_attach=on_attach_vim})
+EOF
+
+
+let g:diagnostic_auto_popup_while_jump = 0
+let g:diagnostic_enable_virtual_text = 0
+let g:diagnostic_enable_underline = 0
+let g:completion_timer_cycle = 200 "default value is 80
+```
+```
