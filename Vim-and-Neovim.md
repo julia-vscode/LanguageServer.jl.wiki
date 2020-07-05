@@ -72,13 +72,18 @@ You can also see examples of using neovim, nvim-lsp, completion-nvim and diagnos
 
 https://github.com/kdheepak/dotfiles/blob/47a38e20ef4bef7a189927646eee3c91f911ffd7/vimrc
 
+Here's the relevant pieces:
+
+1) Install the plugins
+
 ```vim
 Plug 'nvim-lua/diagnostic-nvim'                                    | " better neovim built in lsp diagnostics
 Plug 'nvim-lua/completion-nvim'                                    | " better neovim built in lsp completion
+```
 
-...
+2) Initialize
 
-
+```vim
 autocmd BufEnter * lua require'completion'.on_attach()
 
 lua << EOF
@@ -88,11 +93,13 @@ lua << EOF
     end
     nvim_lsp.julials.setup({on_attach=on_attach_vim})
 EOF
+```
 
+3) Configure
 
+```vim
 let g:diagnostic_auto_popup_while_jump = 0
 let g:diagnostic_enable_virtual_text = 0
 let g:diagnostic_enable_underline = 0
 let g:completion_timer_cycle = 200 "default value is 80
-```
 ```
