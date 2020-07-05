@@ -1,3 +1,5 @@
+# LanguageClient-neovim
+
 [Vim](http://www.vim.org/) and [Neovim](https://neovim.io/) are able to use the Julia LanguageServer via
 [LanguageClient-neovim](https://github.com/autozimu/LanguageClient-neovim/)
 with completion from
