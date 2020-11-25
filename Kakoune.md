@@ -44,7 +44,7 @@ args = [
 In your `kakrc` append the following [slightly adapted default config](https://github.com/kak-lsp/kak-lsp/wiki/Usage-with-plug.kak)
 
 ```
-plug "ul/kak-lsp" do %{
+plug "kak-lsp/kak-lsp" do %{
     cargo build --release --locked
     cargo install --force --path .
 } config %{
