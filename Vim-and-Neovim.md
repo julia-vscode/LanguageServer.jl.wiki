@@ -82,7 +82,6 @@ Here's the relevant pieces:
 1) Install the plugins
 
 ```vim
-Plug 'nvim-lua/diagnostic-nvim'                                    | " better neovim built in lsp diagnostics
 Plug 'nvim-lua/completion-nvim'                                    | " better neovim built in lsp completion
 ```
 
