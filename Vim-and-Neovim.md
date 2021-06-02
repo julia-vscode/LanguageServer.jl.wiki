@@ -67,6 +67,8 @@ Note:
 
 # Neovim Built In LSP
 
+an overview of state of built-in LSP and friends plug-ins: https://crispgm.com/page/neovim-is-overpowering.html
+
 ### Using Deoplete
 
 Check out this thread on discourse: https://discourse.julialang.org/t/neovim-languageserver-jl/37286/7 OR [this blog post](https://blog.kdheepak.com/neovim-languageserver-julia.html). This provides examples of using neovim's built in language server protocol using deoplete with deoplete-lsp.
