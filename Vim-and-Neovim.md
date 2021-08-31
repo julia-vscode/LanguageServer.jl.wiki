@@ -160,7 +160,7 @@ use({
     end
     
     lsp_setup("julials", {
-      on_attach = on_attach
+      on_attach = on_attach,
       capabilities = create_capabilities(),
     })
 
