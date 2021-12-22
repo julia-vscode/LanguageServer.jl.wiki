@@ -12,4 +12,4 @@ LanguageServer.jl can be easily used with eglot by installing the [`eglot-jl`](h
 
 ## lsp-mode
 
-It is possible to use the Julia LanguageServer in Emacs using the [`lsp-mode`](https://github.com/emacs-lsp/lsp-mode) and the [`lsp-julia`](https://github.com/non-Jedi/lsp-julia) packages. See the README of `lsp-julia` to get it working. It also might be helpful to look [at this discourse post from @ffevotte](https://discourse.julialang.org/t/emacs-based-workflow/19400/15) to get an idea of the capabilities available. 
+It is possible to use the Julia LanguageServer in Emacs using the [`lsp-mode`](https://github.com/emacs-lsp/lsp-mode) and the [`lsp-julia`](https://github.com/gdkrmr/lsp-julia) packages. See the README of `lsp-julia` to get it working. It also might be helpful to look [at this discourse post from @ffevotte](https://discourse.julialang.org/t/emacs-based-workflow/19400/15) to get an idea of the capabilities available. 
