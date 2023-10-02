@@ -150,7 +150,7 @@ use({
     })
     
     local on_attach = function(client, bufnr)
-      vim.api.buf_set_option(bufnr, "omnifunc", "v:lua.vim.lsp.omnifunc")
+      vim.api.nvim_buf_set_option(bufnr, "omnifunc", "v:lua.vim.lsp.omnifunc")
     end
     
     local lspconfig = require("lspconfig")
