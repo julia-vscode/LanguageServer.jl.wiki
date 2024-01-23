@@ -5,7 +5,7 @@ LanguageServer.jl can be easily used with [Kate](https://kate-editor.org/) by us
 ## Preparation
 
 1. Enable the LSP plugin in your Kate installation (Settings -> Configure Kate -> Plugins).
-2. LanguageServer.jl has to be installed locally on your PC. It is recommended to install it into the base environment, i.e. `@vX.Y`. Open a Julia instance, run `]add LanguageServer`, and it will be available to use in all other environments.
+2. LanguageServer.jl has to be installed locally on your PC. It is recommended to install it into the base environment, i.e. `@vX.Y`. Open a Julia instance, run `]` and then `add LanguageServer`, and it will be available to use in all other environments.
 
 ## Custom LSP setting
 
@@ -22,7 +22,7 @@ Here's a template to use for a custom Julia LSP config that can be added to Kate
             "path": ["%{ENV:HOME}/.juliaup/bin"],
             "url": "https://github.com/julia-vscode/LanguageServer.jl",
             "highlightingModeRegex": "^Julia$"
-        },
+        }
     }
 }
 ```
