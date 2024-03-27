@@ -20,12 +20,18 @@ injection-regex = "julia"
 file-types = ["jl"]
 roots = ["Project.toml", "Manifest.toml", "JuliaProject.toml"]
 comment-token = "#"
-language-server = { command = "julia", timeout = 60, args = [
+language-servers = ["julia-lsp"]
+indent = { tab-width = 4, unit = "    " }
+
+[language-server.julia-lsp]
+command = "julia"
+timeout = 60
+args = [
     "--project=@helix-lsp",
     "--startup-file=no",
     "--history-file=no",
     "--quiet",
-    "-J/home/<yourusername>/.julia/environments/helix-lsp/languageserver.so",
+    "-J $HOME/.julia/environments/helix-lsp/languageserver.so",
     "--sysimage-native-code=yes",
     "-e",
     """
@@ -51,13 +57,8 @@ mkpath(symbol_server_path)
 server = LanguageServer.LanguageServerInstance(stdin, stdout, project_path, depot_path, nothing, symbol_server_path, true)
 server.runlinter = true
 run(server)
-    
-    """
-    ] }
-indent = { tab-width = 4, unit = "    " }
+"""]
 ```
-
-Change `<yourusername` to whatever name you use for your `$HOME` directory. Sadly, it needs to be hardcoded for now.
 
 # Alternative way
 
@@ -94,7 +95,7 @@ Make script executable by running `chmod +x yourscript` and make it available to
 Have the following language server configuration in your `languages.toml` file:
 
 ```toml
-julia = { command = "julia-lsp-helix", timeout = 60}
+language-server.julia = { command = "julia-lsp-helix", timeout = 60}
 ```
 
 Done
