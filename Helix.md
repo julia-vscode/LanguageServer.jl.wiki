@@ -31,7 +31,7 @@ args = [
     "--startup-file=no",
     "--history-file=no",
     "--quiet",
-    "-J $HOME/.julia/environments/helix-lsp/languageserver.so",
+    "-J/home/<yourusername>/.julia/environments/helix-lsp/languageserver.so",
     "--sysimage-native-code=yes",
     "-e",
     """
@@ -59,6 +59,8 @@ server.runlinter = true
 run(server)
 """]
 ```
+
+Change `<yourusername>` to whatever name you use for your `$HOME` directory. Sadly, it needs to be hardcoded for now.
 
 # Alternative way
 
