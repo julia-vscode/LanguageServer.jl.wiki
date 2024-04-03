@@ -62,7 +62,7 @@ run(server)
 
 Change `<yourusername>` to whatever name you use for your `$HOME` directory. Sadly, it needs to be hardcoded for now.
 
-# Alternative way
+### Alternative way
 
 Write a script with any filename containing the following content:
 
@@ -97,7 +97,9 @@ Make script executable by running `chmod +x yourscript` and make it available to
 Have the following language server configuration in your `languages.toml` file:
 
 ```toml
-language-server.julia = { command = "julia-lsp-helix", timeout = 60}
+[language-server.julia]
+command = "julia-lsp-helix"
+timeout = 60
 ```
 
 Done
