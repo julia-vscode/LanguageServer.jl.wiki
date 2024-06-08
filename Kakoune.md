@@ -79,3 +79,7 @@ plug "kak-lsp/kak-lsp" do %{
 ## Test
 * Open a julia file of your choice, wait for a few secs and try `g r` which corresponds to goto references
 * If this doesn't work, check the comment lines in the `kakrc` config
+
+# Blog Posts
+
+- <https://uncomfyhalomacro.pl/blog/how-to-setup-julia-with-kakoune/>
