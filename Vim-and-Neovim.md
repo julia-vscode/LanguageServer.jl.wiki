@@ -75,7 +75,9 @@ Check out this thread on discourse: https://discourse.julialang.org/t/neovim-lan
 
 ### Using nvim-cmp and nvim-lspconfig
 
-See minimal example here:
+A minimal example [here](https://forgejo.uncomfyhalomacro.pl/uncomfyhalomacro/julia.nvim) and more complete configurations [here](https://codeberg.org/uncomfyhalomacro/erudite.nvim).
+
+Another minimal example here:
 
 ```lua
 -- using packer
