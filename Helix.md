@@ -5,13 +5,8 @@
 
 ## Unix/Linux
 
-You can edit the shipped `languages.toml` to your own liking. For example, if you want to setup with a compiled sysimage of the language server, you can run
-
-```sh
-julia --startup-file=no --project=@helix-lsp -e 'import Pkg; Pkg.add(["LanguageServer", "PackageCompiler"]); Pkg.update();using PackageCompiler; create_sysimage(:LanguageServer, sysimage_path=dirname(Pkg.Types.Context().env.project_file) * "/languageserver.so")'
-```
-Depending on your shell, adjust the command to your shell preference. Then edit the julia language configuration of your `languages.toml` file like so:
-
+You can edit the shipped `languages.toml` to your own liking.
+A minimal working example would look like this:
 ```toml
 [[language]]
 name = "julia"
@@ -23,6 +18,21 @@ comment-token = "#"
 language-servers = ["julia-lsp"]
 indent = { tab-width = 4, unit = "    " }
 
+[language-server.julia-lsp]
+command = "julia"
+timeout = 60
+args = ["-e", "using LanguageServer; runserver();"]
+```
+
+### sysimage
+If you want to setup with a compiled sysimage of the language server, you can run
+
+```sh
+julia --startup-file=no --project=@helix-lsp -e 'import Pkg; Pkg.add(["LanguageServer", "PackageCompiler"]); Pkg.update();using PackageCompiler; create_sysimage(:LanguageServer, sysimage_path=dirname(Pkg.Types.Context().env.project_file) * "/languageserver.so")'
+```
+Depending on your shell, adjust the command to your shell preference. Then edit the `[language-server.julia-lsp]` section of your `languages.toml` file like so:
+
+```toml
 [language-server.julia-lsp]
 command = "julia"
 timeout = 60
