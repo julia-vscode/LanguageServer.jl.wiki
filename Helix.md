@@ -57,7 +57,7 @@ project_path = let
         Base.active_project(),
     ))
     end
-ls_install_path = joinpath(get(DEPOT_PATH, 1, joinpath(homedir(), ".julia")), "environments", "nvim-lspconfig");
+ls_install_path = joinpath(get(DEPOT_PATH, 1, joinpath(homedir(), ".julia")), "environments", "helix-lsp");
 pushfirst!(LOAD_PATH, ls_install_path);
 using LanguageServer;
 popfirst!(LOAD_PATH);
