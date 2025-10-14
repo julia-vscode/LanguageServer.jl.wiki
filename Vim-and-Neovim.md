@@ -75,6 +75,8 @@ Check out this thread on discourse: https://discourse.julialang.org/t/neovim-lan
 
 ### Using nvim-cmp and nvim-lspconfig
 
+The `neovim/nvim-lspconfig` tool is a built-in LSP tool for NeoVim, and it [supports Julia](https://github.com/neovim/nvim-lspconfig/blob/master/doc/configs.md#julials). Simply follow its documentation and add one line to `init.lua` works. Note that installing the Julia LSP from Mason does not work out of the box!
+
 A minimal example [here](https://forgejo.uncomfyhalomacro.pl/uncomfyhalomacro/julia.nvim).
 
 Another minimal example here:
