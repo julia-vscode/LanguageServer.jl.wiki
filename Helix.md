@@ -15,10 +15,10 @@ injection-regex = "julia"
 file-types = ["jl"]
 roots = ["Project.toml", "Manifest.toml", "JuliaProject.toml"]
 comment-token = "#"
-language-servers = ["julia-lsp"]
+language-servers = ["julia"]
 indent = { tab-width = 4, unit = "    " }
 
-[language-server.julia-lsp]
+[language-server.julia]
 command = "julia"
 timeout = 60
 args = ["-e", "using LanguageServer; runserver();"]
