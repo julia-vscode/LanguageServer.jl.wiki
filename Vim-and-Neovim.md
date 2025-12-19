@@ -65,15 +65,30 @@ Note:
 # SpaceVim
 [SpaceVim have a layer](https://spacevim.org/layers/lang/julia/) to use LanguageServer.jl, the setup is automatic once you installed the Julia layer.
 
-# Neovim Built In LSP
+# Neovim Built-in LSP
 
 an overview of state of built-in LSP and friends plug-ins: https://crispgm.com/page/neovim-is-overpowering.html
+
+### `vim.lsp.config` - new API in Neovim 0.11+
+
+If you are using Neovim v0.11+, the easiest way to set up LanguageServer.jl is to:
+
+1. Install [the neovim/nvim-lspconfig plugin](https://github.com/neovim/nvim-lspconfig), using your plugin manager of choice. The package just needs to exist (i.e., be in Neovim's `runtimepath`); you don't need to load it with `require('lspconfig')`. When Neovim launches the LSP it will read the configs stored in the package (which you can also see [here](https://github.com/neovim/nvim-lspconfig/blob/master/lsp/julials.lua)).
+2. Set up an environment for LanguageServer.jl by running
+   
+   ```bash
+   julia --project=~/.julia/environments/nvim-lspconfig -e 'using Pkg; Pkg.add("LanguageServer"); Pkg.add("SymbolServer"); Pkg.add("StaticLint")'
+   ```
+
+   (Note that you can't choose a different directory for the environment, as this is where the default configuration will look.)
+
+3. Inside your `init.lua` file, add `vim.lsp.enable('julials')`. That's it!
 
 ### Using Deoplete
 
 Check out this thread on discourse: https://discourse.julialang.org/t/neovim-languageserver-jl/37286/7 OR [this blog post](https://blog.kdheepak.com/neovim-languageserver-julia.html). This provides examples of using neovim's built in language server protocol using deoplete with deoplete-lsp.
 
-### Using nvim-cmp and nvim-lspconfig
+### Using nvim-cmp and nvim-lspconfig (pre-Neovim 0.11)
 
 The [`neovim/nvim-lspconfig`](https://github.com/neovim/nvim-lspconfig) tool is a built-in LSP tool for NeoVim, simply follow its [documentation](https://github.com/neovim/nvim-lspconfig/blob/master/doc/configs.md#julials) and the Julia LSP works. Note that installing the Julia LSP from [`Mason`](https://github.com/mason-org/mason.nvim) does not work out-of-the-box!
 
