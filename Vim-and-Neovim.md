@@ -67,9 +67,7 @@ Note:
 
 # Neovim Built-in LSP
 
-an overview of state of built-in LSP and friends plug-ins: https://crispgm.com/page/neovim-is-overpowering.html
-
-### `vim.lsp.config` - new API in Neovim 0.11+
+### `vim.lsp` - new API in Neovim 0.11+
 
 If you are using Neovim v0.11+, the easiest way to set up LanguageServer.jl is to:
 
